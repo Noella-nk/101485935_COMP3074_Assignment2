@@ -1,97 +1,146 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# COMP3074 Assignment 2 – React Native Pay Calculator
 
-# Getting Started
+## Student Information
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- **Name:** Noela Kabundi
+- **Student ID:** 101485935
+- **Course:** COMP3074
+- **Assignment:** Assignment 2
 
-## Step 1: Start Metro
+## Project Description
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+This project is a React Native Pay Calculator application developed using TypeScript. It allows users to calculate their regular pay, overtime pay, total pay, and estimated tax based on their hours worked, hourly rate, and tax percentage.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+The application includes a main calculator screen and an About screen accessible through a navigation drawer.
 
-```sh
-# Using npm
+## Features
+
+- Calculate regular pay for up to 40 working hours.
+- Calculate overtime pay for hours exceeding 40, at 1.5 times the hourly rate.
+- Calculate total pay.
+- Calculate tax based on regular pay.
+- Validate empty and invalid numeric inputs.
+- Navigate between the Pay Calculator and About screens using a navigation drawer.
+- Display student information on the About screen.
+
+## Calculation Rules
+
+The application follows these calculation rules:
+
+**Regular Pay**
+
+- For 40 hours or less: Hours Worked × Hourly Rate.
+- For more than 40 hours: 40 × Hourly Rate.
+
+**Overtime Pay**
+
+- For 40 hours or less: $0.
+- For more than 40 hours: (Hours Worked − 40) × Hourly Rate × 1.5.
+
+**Total Pay**
+
+Total Pay = Regular Pay + Overtime Pay
+
+**Tax**
+
+Tax = Regular Pay × (Tax Percentage ÷ 100)
+
+## Technologies Used
+
+- React Native
+- TypeScript
+- JavaScript
+- React Navigation
+- React Native Gesture Handler
+- React Native Reanimated
+- Android Studio
+- Android Emulator
+- Git and GitHub
+
+## Project Structure
+
+```text
+101485935_COMP3074_A2/
+├── android/
+├── src/
+│   └── screens/
+│       ├── AboutScreen.tsx
+│       └── MainScreen.tsx
+├── App.tsx
+├── babel.config.js
+├── index.js
+├── package.json
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+Before running the application, make sure you have installed:
+
+- Node.js and npm
+- JDK 17
+- Android Studio
+- Android SDK
+- Android Emulator
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Noella-nk/101485935_COMP3074_Assignment2.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd 101485935_COMP3074_A2
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 3: Start Metro
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+### Step 4: Run the Android Application
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Open a second terminal in the project directory and run:
 
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+The application will build and launch on the connected Android emulator or device.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Testing
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+The application was tested using an Android emulator.
 
-```sh
-bundle install
-```
+The following scenarios were verified:
 
-Then, and every time you update your native dependencies, run:
+| Test | Input | Expected Result |
+|---|---|---|
+| Overtime calculation | 45 hours, $20/hour, 15% tax | Regular: $800, Overtime: $150, Total: $950, Tax: $120 |
+| Regular hours | 40 hours, $20/hour, 15% tax | Regular: $800, Overtime: $0, Total: $800, Tax: $120 |
+| Empty inputs | All fields empty | Validation message displayed |
+| Invalid inputs | Negative hours | Invalid input rejected |
+| About screen | Select About from drawer | Student information displayed |
+| Navigation | Return from About | Pay Calculator screen displayed |
 
-```sh
-bundle exec pod install
-```
+## GitHub Repository
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+[101485935_COMP3074_Assignment2](https://github.com/Noella-nk/101485935_COMP3074_Assignment2)
 
-```sh
-# Using npm
-npm run ios
+## Author
 
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+**Noela Kabundi**  
+Student ID: 101485935  
+George Brown Polytechnic  
+COMP3074 – Assignment 2
